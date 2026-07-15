@@ -23,5 +23,11 @@
 - System prompts as the mechanism for defining an AI persona and its topic boundaries, rather than anything hardcoded in application logic.
 - Debugging by isolating variables — when live requests failed, checking the `.env` file's actual content (safely, without ever printing the real secret) and checking for stale background processes, rather than guessing at the fix.
 
+**Hosted Project 7 live:** pushed to a new public GitHub repo (`jakeliu13121-max/blox-bro-chatbot`) and deployed on Render. Hit a genuinely tricky debugging session getting the API key working there:
+- The key got exposed in chat three separate times (once pasted directly, twice via editor-selection surfacing it through the IDE integration) — each time treated as compromised and revoked/regenerated, per the same secrets-hygiene rule as git, just stricter (don't even let a secret become visible in a conversation, not just committed).
+- Separately, and this turned out to be the actual root cause of most of the back-and-forth: **Jake's `.env` edits kept failing to actually save to disk** — the file's timestamp wasn't updating despite repeated "done"s, so the server kept authenticating with stale/invalid key data both locally and on Render. Diagnosed by checking file mtimes and having Jake do an isolated test-line save to confirm whether edits were landing at all. Eventually resolved (likely a wrong-tab or focus issue) once he explicitly selected all, retyped, and saved.
+- End-to-end confirmed working on both `localhost` and the live Render URL after the key and the save issue were both sorted.
+- Jake decided not to rotate the key a fourth time after the last exposure (low-stakes $5 hobby key) — his call, flagged clearly first.
+
 ### Status
-Project 7 (Blox Bro) built, tested locally against the live API, and working correctly. Render hosting not yet set up — that's the natural next step, or move on to Project 8 (Capstone) if Jake wants to leave hosting for later.
+**Project 7 (Blox Bro) fully complete, including live hosting.** Verified against both localhost and the live Render URL: https://blox-bro-chatbot.onrender.com/. Next up: Project 8 (Capstone).

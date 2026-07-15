@@ -27,4 +27,4 @@ Project 7 on the roadmap (AI-Powered Feature). A new topic-flexible project — 
 **Frontend (`public/`):** a chat-bubble UI (dark theme, matching the palette used in Projects 4/5/6) with a text input, a typing indicator while waiting on the API, and a "Clear conversation" button that empties both the on-screen chat and the saved `localStorage` history.
 
 ## Status
-**Complete — built and tested end-to-end against the live Anthropic API** (real requests, both on-topic and off-topic, confirmed Blox Bro answers correctly and redirects appropriately). Not yet hosted live on Render — that's the next step whenever Jake wants to do it.
+**Complete, including live hosting.** Built and tested end-to-end against the live Anthropic API (both on-topic and off-topic requests confirmed working correctly). Pushed to a public GitHub repo (`jakeliu13121-max/blox-bro-chatbot`) and deployed live on Render: https://blox-bro-chatbot.onrender.com/
